@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الغاز عيسى لج - Albdri</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e);
+            color: #00ffea;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 25px 20px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.75);
+            box-shadow: 0 0 30px rgba(0, 255, 234, 0.3);
+            border: 1px solid rgba(0, 255, 234, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            text-shadow: 0 0 15px #00ffea;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-bottom: 30px;
+            color: #aaffff;
+            line-height: 1.5;
+        }
+        .puzzle-section {
+            background: rgba(0, 30, 60, 0.6);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #00ffea;
+            text-align: right;
+            direction: rtl;
+            word-break: break-word;
+        }
+        h2 {
+            color: #00ffcc;
+            border-bottom: 2px solid #00ffcc;
+            display: inline-block;
+            padding-bottom: 5px;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-top: 0;
+        }
+        .clue-box {
+            background: #001122;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            word-break: break-all;
+            border: 1px dashed #00aaff;
+            overflow-wrap: break-word;
+        }
+        .answer-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 16px;
+            font-size: 1.1rem;
+            margin: 15px auto;
+            border-radius: 12px;
+            border: 2px solid #00ffea;
+            background: #001919;
+            color: #00ffea;
+            text-align: center;
+            display: block;
+        }
+        .answer-input:focus {
+            outline: none;
+            box-shadow: 0 0 15px #00ffea;
+        }
+        .btn {
+            background: linear-gradient(90deg, #00aaff, #00ffea);
+            color: black;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px auto;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            min-width: 180px;
+            min-height: 54px;
+        }
+        .btn:hover, .btn:active {
+            box-shadow: 0 0 25px #00ffea;
+            transform: scale(1.05);
+        }
+        .hidden {
+            display: none !important;
+        }
+        .success {
+            color: #00ff88;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            animation: glow 1.5s infinite alternate;
+            margin: 20px 0;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ff88; }
+            to { text-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88; }
+        }
+        .final-number {
+            font-size: clamp(5rem, 20vw, 8rem);
+            color: gold;
+            text-shadow: 0 0 30px orange;
+            margin: 30px 0;
+            animation: spin 4s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .footer {
+            margin-top: 40px;
+            color: #88aaff;
+            font-size: 0.9rem;
+            padding: 0 10px;
+        }
+        a {
+            color: #00ffaa;
+            word-break: break-all;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        /* ===== نظام المحاولات ===== */
+        .attempts-counter {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid rgba(255, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        .attempts-text {
+            font-size: 16px;
+            color: #ff9999;
+        }
+        
+        .attempts-dots {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .attempt-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .attempt-dot.active {
+            background: #ff0000;
+            box-shadow: 0 0 10px #ff0000;
+        }
+        
+        /* شاشة القفل */
+        .lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .lock-screen.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .lock-content {
+            background: rgba(40, 0, 0, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            border: 2px solid rgba(255, 0, 0, 0.5);
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.5);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lock-icon {
+            font-size: 80px;
+            color: #ff0000;
+            margin-bottom: 20px;
+            animation: lockShake 0.5s infinite alternate;
+        }
+        
+        @keyframes lockShake {
+            0% { transform: translateX(-5px) rotate(-5deg); }
+            100% { transform: translateX(5px) rotate(5deg); }
+        }
+        
+        .lock-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px #ff0000;
+        }
+        
+        .lock-message {
+            font-size: 18px;
+            color: #ff9999;
+            line-height: 1.8;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .lock-countdown {
+            font-size: 28px;
+            color: #ff5555;
+            margin: 25px 0;
+            font-weight: 700;
+            direction: ltr;
+        }
+        
+        .countdown-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: #ff0000;
+            margin: 0 5px;
+            text-shadow: 0 0 20px #ff0000;
+            animation: countdownPulse 1s infinite;
+        }
+        
+        @keyframes countdownPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .lock-note {
+            font-size: 16px;
+            color: #ffaaaa;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        /* ===== تحكمات الصوت الاحترافية ===== */
+        .audio-controls {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            background: rgba(10, 25, 47, 0.9);
+            border-radius: 25px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 2px solid #00ffea;
+            box-shadow: 0 0 20px rgba(0, 255, 234, 0.4);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .audio-controls:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 234, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .audio-btn {
+            background: linear-gradient(145deg, #00aaff, #00ffea);
+            border: none;
+            color: #001122;
+            font-size: 20px;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #00ffea;
+        }
+        
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 5px;
+        }
+        
+        .volume-icon {
+            font-size: 18px;
+            color: #00ffea;
+            min-width: 20px;
+        }
+        
+        .volume-slider {
+            width: 90px;
+            height: 6px;
+            background: linear-gradient(90deg, #00aaff, #00ffea);
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #00ffea;
+            box-shadow: 0 0 10px rgba(0, 255, 234, 0.8);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .volume-slider::-webkit-slider-thumb:hover {
+            background: #00ffea;
+            box-shadow: 0 0 15px #00ffea;
+        }
+        
+        .volume-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #00ffea;
+            box-shadow: 0 0 10px rgba(0, 255, 234, 0.8);
+            cursor: pointer;
+        }
+        
+        .volume-slider::-moz-range-thumb:hover {
+            background: #00ffea;
+        }
+        
+        .audio-info {
+            font-size: 12px;
+            color: #88ffaa;
+            margin-top: 5px;
+            opacity: 0.8;
+            text-align: center;
+        }
+        
+        /* ===== شاشة الانتقال ===== */
+        .transition-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+        
+        .transition-screen.active {
+            display: flex;
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .portal {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #00ffea 0%, transparent 70%);
+            animation: portal 3s infinite linear;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .portal::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 3px dashed #00ffea;
+            border-radius: 50%;
+            animation: portalReverse 2s infinite linear;
+        }
+        
+        @keyframes portal {
+            0% { 
+                transform: rotate(0deg) scale(1); 
+                box-shadow: 0 0 50px #00ffea, 0 0 100px #00aaff; 
+            }
+            50% { 
+                transform: rotate(180deg) scale(1.2); 
+                box-shadow: 0 0 80px #00ffea, 0 0 150px #00aaff; 
+            }
+            100% { 
+                transform: rotate(360deg) scale(1); 
+                box-shadow: 0 0 50px #00ffea, 0 0 100px #00aaff; 
+            }
+        }
+        
+        @keyframes portalReverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+        
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+            .container {
+                padding: 20px 15px;
+                border-radius: 15px;
+            }
+            .puzzle-section {
+                padding: 18px 15px;
+                margin: 18px 0;
+            }
+            .btn {
+                padding: 14px 25px;
+                min-width: 160px;
+                font-size: 1.1rem;
+            }
+            
+            .attempts-counter {
+                top: 10px;
+                left: 10px;
+                padding: 8px 12px;
+            }
+            
+            /* تحكمات الصوت للجوال */
+            .audio-controls {
+                bottom: 15px;
+                right: 15px;
+                padding: 10px 15px;
+                gap: 10px;
+                border-radius: 20px;
+            }
+            
+            .audio-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            
+            .volume-slider {
+                width: 70px;
+            }
+            
+            .portal {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .lock-content {
+                padding: 30px 20px;
+                margin: 15px;
+            }
+            
+            .lock-icon {
+                font-size: 60px;
+            }
+            
+            .lock-title {
+                font-size: 24px;
+            }
+            
+            .countdown-number {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .audio-controls {
+                flex-direction: column;
+                padding: 15px;
+                right: 10px;
+                bottom: 10px;
+            }
+            
+            .volume-container {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+            
+            .attempts-counter {
+                flex-direction: column;
+                gap: 5px;
+                padding: 10px;
+            }
+        }
+        
+        /* iPhone خاص */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                padding-bottom: 40px;
+            }
+            .btn {
+                cursor: pointer;
+            }
+            .answer-input {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة القفل -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-content">
+            <div class="lock-icon">
+                🔒
+            </div>
+            
+            <h1 class="lock-title">⚠️ الموقع تقفل ⚠️</h1>
+            
+            <div class="lock-message">
+                <p>غلطتي مرتين </p>
+                <p>ركزي</p>
+                <div class="lock-countdown">
+                    عطيتج محاولات من عندي<br>
+                    <span class="countdown-number" id="lockCountdown">10</span> ثواني
+                </div>
+            </div>
+            
+            <p class="lock-note">
+                <i class="fas fa-exclamation-triangle"></i>
+               بيترست بروحه خليج
+            </p>
+        </div>
+    </div>
+    
+    <!-- شاشة الانتقال -->
+    <div class="transition-screen" id="transitionScreen">
+        <div class="portal"></div>
+        <h2 style="color: #00ffea; font-size: 2rem; margin-bottom: 10px;">🚀حاليا قاعده تطيرين</h2>
+        <p style="color: #aaffff; margin-top: 10px; font-size: 1.2rem;">شدي حيلج</p>
+        <div style="margin-top: 30px; color: #88aaff;">
+            <div class="loading-dots">
+                <span style="animation: dot1 1.5s infinite;">.</span>
+                <span style="animation: dot2 1.5s infinite;">.</span>
+                <span style="animation: dot3 1.5s infinite;">.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- عداد المحاولات -->
+    <div class="attempts-counter" id="attemptsCounter">
+        <span class="attempts-text">المحاولات:</span>
+        <div class="attempts-dots" id="attemptsDots">
+            <div class="attempt-dot active"></div>
+            <div class="attempt-dot active"></div>
+        </div>
+    </div>
+
+    <!-- تحكمات الصوت الاحترافية -->
+    <div class="audio-controls">
+        <div>
+            <button class="audio-btn" id="playBtn" title="تشغيل">
+                <span id="playIcon">▶️</span>
+            </button>
+        </div>
+        
+        <div>
+            <button class="audio-btn" id="pauseBtn" title="إيقاف">
+                <span id="pauseIcon">⏸️</span>
+            </button>
+        </div>
+        
+        <div class="volume-container">
+            <div class="volume-icon" id="volumeIcon">🔊</div>
+            <input type="range" class="volume-slider" id="volumeSlider" 
+                   min="0" max="1" step="0.01" value="0.5">
+        </div>
+        
+        <div class="audio-info" id="audioStatus">الصوت جاهز</div>
+    </div>
+
+    <div class="container">
+        <h1>🪬 اللغاز عيسى لج 🪬</h1>
+        <p class="subtitle">اربعه الغاز حليها قبل يحلها غيرج</p>
+
+        <!-- اللغز 1 -->
+        <div class="puzzle-section">
+            <h2>اللغز الاول: يتكون من رقم</h2>
+            <p> شوفي الرابط هذا ممكن فيه </p>
+            <div class="clue-box">
+                الرابط: <a href="https://guns.lol/albdri" target="_blank">https://guns.lol/albdri</a>
+            </div>
+            <p>اذا لقيتيه اكتبيه</p>
+            <input type="text" id="answer1" class="answer-input" placeholder="اكتبيه هني" autocomplete="off">
+            <button class="btn" onclick="checkAnswer(1)">جربي</button>
+            <p id="result1" class="hidden"></p>
+        </div>
+
+        <!-- اللغز 2 -->
+        <div class="puzzle-section" id="puzzle2" style="display:none;">
+            <h2>اللغز الثاني: فيه الرقم الثاني</h2>
+            <p>ركزي وراح تعرفينه</p>
+            <div class="clue-box">
+                الرابط: <a href="https://www.tiktok.com/@k6wu?is_from_webapp=1&sender_device=pc" target="_blank">k6wu</a>
+            </div>
+            <p>    (حاولي مايبيله شيء)</p>
+            <input type="text" id="answer2" class="answer-input" placeholder="اكتبيه هني" autocomplete="off">
+            <button class="btn" onclick="checkAnswer(2)">جربي</button>
+            <p id="result2" class="hidden"></p>
+        </div>
+
+        <!-- اللغز 3 -->
+        <div class="puzzle-section" id="puzzle3" style="display:none;">
+            <h2>اللغز الثالث: شوفي الاغنيه وركزي</h2>
+            <p>اسمعيها وشوفي تفاصيل الاغنيه لابد بتلاقينه</p>
+            <div class="clue-box">
+                الرابط: <a href="https://soundcloud.com/albdri-501/8a/s-4gJTGPr1fZt?si=3bd922d1a3fc45f5b52fb03dec9169ff&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank">SoundCloud - اللغز الثالث</a>
+            </div>
+            <p>شنو لقيتي ؟</p>
+            <input type="text" id="answer3" class="answer-input" placeholder="اكتبيه هني" autocomplete="off">
+            <button class="btn" onclick="checkAnswer(3)">جربي</button>
+            <p id="result3" class="hidden"></p>
+        </div>
+
+        <!-- اللغز 4 -->
+        <div class="puzzle-section" id="puzzle4" style="display:none;">
+            <h2>اللغز الرابع: بيكون هني</h2>
+            <p>انا رقم اذا حطيتيه يمين اي عدد كبرته عشر مرات<br>
+               واذا حطيتيه يسار اي عدد ما عطيتج ولا شيء<br>
+               اذا دخلتنيني داخل مضروب اعدمته<br>
+               واذا دخلتنيني داخل جمع ما لمست النتيجه<br>
+               واذا صرت في مقام كسرت كل القوانين وصرت ممنوع<br>
+               <strong>من انا</strong></p>
+            <p>تلميح: فكري لاتروحين بعيد وشوفي اخر رقم بتلفونج </p>
+            <input type="text" id="answer4" class="answer-input" placeholder="اكتبيه هني" autocomplete="off">
+            <button class="btn" onclick="checkAnswer(4)">جربي اخر شيء</button>
+            <p id="result4" class="hidden"></p>
+        </div>
+
+        <!-- النتيجة النهائية -->
+        <div id="final" class="hidden">
+            <h2 class="success">🎊  وخلصتيي كل شيييء 🎊</h2>
+            <div class="final-number">0</div>
+            <p>الرقم الاخير هو :<strong>0</strong></p>
+            <p>وهذا الرقم الاخير ان شاء الله ماتعبتي</p>
+            <p>حاليا قاعده تطيرين للي بعدوا</p>
+            <button class="btn" onclick="startTransition()">🚀ازلفي</button>
+        </div>
+
+        <div class="footer">
+            صنع بـ <span style="color:#ff5555;">♥</span> لـ فلحAlbdri الغاز عيتى
+        </div>
+    </div>
+
+    <!-- ملف الصوت -->
+    <audio id="backgroundMusic" loop>
+        <source src="background-music.mp3" type="audio/mpeg">
+        <source src="background-music.ogg" type="audio/ogg">
+        متصفحك لا يدعم تشغيل الصوت.
+    </audio>
+
+    <script>
+        // ===== تهيئة العناصر =====
+        const audio = document.getElementById('backgroundMusic');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeIcon = document.getElementById('volumeIcon');
+        const audioStatus = document.getElementById('audioStatus');
+        const transitionScreen = document.getElementById('transitionScreen');
+        const lockScreen = document.getElementById('lockScreen');
+        const lockCountdown = document.getElementById('lockCountdown');
+        const attemptsCounter = document.getElementById('attemptsCounter');
+        const attemptsDots = document.getElementById('attemptsDots');
+        
+        // ===== نظام المحاولات =====
+        let wrongAttempts = 0;
+        const maxWrongAttempts = 2;
+        let isLocked = false;
+        
+        // إجابات الألغاز
+        const correctAnswers = {
+            1: "9",
+            2: "0",
+            3: "8",
+            4: "0"
+        };
+
+        // ===== تحكمات الصوت المحسنة =====
+        function updateAudioControls() {
+            const playIcon = document.getElementById('playIcon');
+            if (audio.paused) {
+                playIcon.textContent = '▶️';
+                audioStatus.textContent = 'الصوت متوقف';
+            } else {
+                playIcon.textContent = '🔊';
+                audioStatus.textContent = 'الصوت مشغل';
+            }
+            
+            updateVolumeIcon();
+        }
+
+        function updateVolumeIcon() {
+            const volume = audio.volume;
+            if (volume === 0) {
+                volumeIcon.textContent = '🔇';
+            } else if (volume < 0.3) {
+                volumeIcon.textContent = '🔈';
+            } else if (volume < 0.7) {
+                volumeIcon.textContent = '🔉';
+            } else {
+                volumeIcon.textContent = '🔊';
+            }
+        }
+
+        // أحداث الأزرار
+        playBtn.addEventListener('click', () => {
+            if (isLocked) return;
+            audio.play();
+            updateAudioControls();
+            
+            if (navigator.vibrate) navigator.vibrate(30);
+        });
+
+        pauseBtn.addEventListener('click', () => {
+            if (isLocked) return;
+            audio.pause();
+            updateAudioControls();
+        });
+
+        volumeSlider.addEventListener('input', () => {
+            if (isLocked) return;
+            audio.volume = volumeSlider.value;
+            updateVolumeIcon();
+        });
+
+        // متابعة حالة الصوت
+        audio.addEventListener('play', updateAudioControls);
+        audio.addEventListener('pause', updateAudioControls);
+        audio.addEventListener('volumechange', updateVolumeIcon);
+
+        // تشغيل تلقائي بعد تفاعل المستخدم
+        document.addEventListener('click', function initAudio() {
+            if (isLocked) return;
+            audio.volume = 0.5;
+            volumeSlider.value = 0.5;
+            audio.play().catch(e => {
+                console.log("التشغيل التلقائي ممنوع");
+                audioStatus.textContent = 'انقر ▶️ للتشغيل';
+            });
+            updateAudioControls();
+            document.removeEventListener('click', initAudio);
+        });
+
+        // ===== تحديث عداد المحاولات =====
+        function updateAttemptsCounter() {
+            const dots = attemptsDots.querySelectorAll('.attempt-dot');
+            dots.forEach((dot, index) => {
+                if (index < maxWrongAttempts - wrongAttempts) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            attemptsCounter.style.background = `rgba(255, 0, 0, ${0.1 + (wrongAttempts * 0.1)})`;
+            attemptsCounter.style.boxShadow = `0 0 15px rgba(255, 0, 0, ${0.2 + (wrongAttempts * 0.1)})`;
+        }
+
+        // ===== قفل الموقع =====
+        function lockWebsite() {
+            isLocked = true;
+            
+            // إيقاف جميع الأزرار
+            document.querySelectorAll('button').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+                btn.style.cursor = 'not-allowed';
+            });
+            
+            // إيقاف حقول الإدخال
+            document.querySelectorAll('input').forEach(input => {
+                input.disabled = true;
+                input.style.opacity = '0.5';
+            });
+            
+            // إيقاف الموسيقى
+            audio.pause();
+            
+            // إظهار شاشة القفل
+            lockScreen.classList.add('active');
+            
+            // تشغيل صوت تحذير
+            playLockSound();
+            
+            // بدء العد التنازلي
+            let count = 10;
+            lockCountdown.textContent = count;
+            
+            const countdownInterval = setInterval(() => {
+                count--;
+                lockCountdown.textContent = count;
+                
+                if (count <= 0) {
+                    clearInterval(countdownInterval);
+                    restartWebsite();
+                }
+            }, 1000);
+        }
+
+        function restartWebsite() {
+            // تأثيرات قبل إعادة التحميل
+            document.body.style.transition = 'all 1s ease';
+            document.body.style.opacity = '0';
+            document.body.style.filter = 'blur(20px)';
+            
+            // اهتزاز قوي
+            if (navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 500]);
+            
+            // إعادة تحميل الصفحة بعد التأثير
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
+
+        function playLockSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'square';
+                
+                const now = audioContext.currentTime;
+                
+                // صوت إنذار
+                for (let i = 0; i < 3; i++) {
+                    oscillator.frequency.setValueAtTime(300, now + (i * 0.5));
+                    oscillator.frequency.setValueAtTime(600, now + (i * 0.5) + 0.25);
+                    
+                    gainNode.gain.setValueAtTime(0.5, now + (i * 0.5));
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.5) + 0.25);
+                }
+                
+                oscillator.start();
+                oscillator.stop(now + 1.5);
+            } catch (e) {
+                console.log("Lock sound error:", e);
+            }
+        }
+
+        // ===== نظام الألغاز =====
+        function checkAnswer(puzzleNum) {
+            if (isLocked) return;
+            
+            const input = document.getElementById(`answer${puzzleNum}`);
+            const result = document.getElementById(`result${puzzleNum}`);
+            const answer = input.value.trim();
+            
+            if (!answer) {
+                result.textContent = " يا فاهيه اكتبي اول ";
+                result.style.color = "#ff5555";
+                result.classList.remove('hidden');
+                return;
+            }
+
+            if (answer.toLowerCase() === correctAnswers[puzzleNum].toLowerCase()) {
+                // إجابة صحيحة
+                result.innerHTML = `<span class="success">✓ صح عليج مركزه الي بعدوا</span>`;
+                result.classList.remove('hidden');
+                
+                // إعادة تعيين المحاولات الخاطئة
+                wrongAttempts = 0;
+                updateAttemptsCounter();
+                
+                // تأثيرات
+                if (navigator.vibrate) navigator.vibrate([50, 30, 50]);
+                playSuccessSound();
+                
+                // إظهار اللغز التالي
+                if (puzzleNum < 4) {
+                    setTimeout(() => {
+                        const nextPuzzle = document.getElementById(`puzzle${puzzleNum + 1}`);
+                        nextPuzzle.style.display = 'block';
+                        nextPuzzle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 800);
+                } else {
+                    setTimeout(() => {
+                        const finalSection = document.getElementById('final');
+                        finalSection.classList.remove('hidden');
+                        finalSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 800);
+                }
+            } else {
+                // إجابة خاطئة
+                result.textContent = "غلط ام راس ركزي";
+                result.style.color = "#ff5555";
+                result.classList.remove('hidden');
+                
+                // زيادة المحاولات الخاطئة
+                wrongAttempts++;
+                updateAttemptsCounter();
+                
+                // تأثيرات
+                if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                playErrorSound();
+                
+                // التحقق إذا تجاوز الحد المسموح
+                if (wrongAttempts >= maxWrongAttempts) {
+                    setTimeout(() => {
+                        lockWebsite();
+                    }, 1000);
+                }
+            }
+        }
+
+        // ===== الانتقال إلى الموقع الجديد =====
+        function startTransition() {
+            if (isLocked) return;
+            
+            transitionScreen.classList.add('active');
+            audio.volume = 0.3;
+            audioStatus.textContent = 'الانتقال قيد التحميل...';
+            
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200, 100, 200]);
+            }
+            
+            document.body.style.transition = 'opacity 1.5s';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '0';
+                
+                setTimeout(() => {
+                    window.location.href = 'https://b4bp.github.io/for-farah/';
+                }, 1500);
+            }, 4000);
+        }
+        
+        // ===== وظائف مساعدة =====
+        function playSuccessSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {
+                // لا مشكلة إذا فشل الصوت
+            }
+        }
+
+        function playErrorSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sawtooth';
+                
+                const now = audioContext.currentTime;
+                oscillator.frequency.setValueAtTime(440, now);
+                oscillator.frequency.exponentialRampToValueAtTime(220, now + 0.8);
+                
+                gainNode.gain.setValueAtTime(0.3, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+                
+                oscillator.start();
+                oscillator.stop(now + 0.8);
+            } catch (e) {
+                // لا مشكلة إذا فشل الصوت
+            }
+        }
+        
+        // السماح بالإدخال بالزر Enter
+        document.querySelectorAll('.answer-input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (isLocked) return;
+                if (e.key === 'Enter') {
+                    const puzzleNum = this.id.replace('answer', '');
+                    checkAnswer(parseInt(puzzleNum));
+                }
+            });
+        });
+        
+        // إضافة أنماط للتنقيط المتحرك
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes dot1 { 0%, 20% { opacity: 0; } 40%, 100% { opacity: 1; } }
+            @keyframes dot2 { 0%, 40% { opacity: 0; } 60%, 100% { opacity: 1; } }
+            @keyframes dot3 { 0%, 60% { opacity: 0; } 80%, 100% { opacity: 1; } }
+            .loading-dots span { font-size: 2rem; margin: 0 5px; }
+        `;
+        document.head.appendChild(style);
+        
+        // ===== تهيئة الموقع =====
+        window.addEventListener('load', () => {
+            // تحديث عداد المحاولات
+            updateAttemptsCounter();
+            
+            // Keyboard support
+            document.addEventListener('keydown', (e) => {
+                if (isLocked) return;
+                if (e.key >= '0' && e.key <= '9') {
+                    audioContext?.resume();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
